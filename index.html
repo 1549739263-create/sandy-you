@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 手机自适应核心配置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>平行世界 · 林忆莲</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面容器 - 手机全屏 */
+        .page {
+            width: 100vw;
+            min-height: 100vh;
+            padding: 20px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: #f9f6f9;
+            color: #333;
+        }
+
+        /* 默认显示第一页 */
+        #page1 {
+            display: flex;
+        }
+
+        /* 标题文字样式 */
+        .title {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            white-space: pre-line;
+        }
+
+        /* 右下角按钮 */
+        .next-btn, .back-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.7);
+        }
+
+        /* 卡片网格 - 16张 4x4 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        /* 问号卡片 */
+        .card {
+            aspect-ratio: 1/1;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card:active {
+            transform: scale(0.96);
+        }
+
+        /* 结果页文字样式 */
+        .result-text {
+            font-size: 16px;
+            line-height: 2;
+            text-align: left;
+            width: 100%;
+            max-width: 400px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <!-- 第一页 -->
+    <div class="page" id="page1">
+        <div class="title">欢迎来到平行世界
+在这里你是林忆莲的…</div>
+        <div class="next-btn" onclick="goPage(2)">点击继续</div>
+    </div>
+
+    <!-- 第二页 16张卡片 -->
+    <div class="page" id="page2">
+        <div class="title">请选择一张卡片吧！</div>
+        <div class="card-grid">
+            <div class="card" onclick="showResult(1)">?</div>
+            <div class="card" onclick="showResult(2)">?</div>
+            <div class="card" onclick="showResult(3)">?</div>
+            <div class="card" onclick="showResult(4)">?</div>
+            <div class="card" onclick="showResult(5)">?</div>
+            <div class="card" onclick="showResult(6)">?</div>
+            <div class="card" onclick="showResult(7)">?</div>
+            <div class="card" onclick="showResult(8)">?</div>
+            <div class="card" onclick="showResult(9)">?</div>
+            <div class="card" onclick="showResult(10)">?</div>
+            <div class="card" onclick="showResult(11)">?</div>
+            <div class="card" onclick="showResult(12)">?</div>
+            <div class="card" onclick="showResult(13)">?</div>
+            <div class="card" onclick="showResult(14)">?</div>
+            <div class="card" onclick="showResult(15)">?</div>
+            <div class="card" onclick="showResult(16)">?</div>
+        </div>
+    </div>
+
+    <!-- 16个结果页 -->
+    <div class="page" id="result1">
+        <div class="result-text">💧眼泪
+恭喜投胎到林忆莲身上，泪生高光时刻会很多了…你的生命已是其他同类的数倍之重，遍布在世界的各个角落…似乎大家总想见到你，见到又觉得还是不要好了…希望总因激动、欣喜、幸福而生，不要苦涩、不要悲伤…</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result2">
+        <div class="result-text">🎙️话筒
+恭喜斩获一级大奖！本系列最幸福🎙️，毕竟也只有你能被她亲到了，季度啊…！顶着她的口红印出街很爽吧…顺便问下sandy的口红什么味道，好不好吃？哎其实想问的并非口红…！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result3">
+        <div class="result-text">🖱️白毛巾
+谢谢多年如一日地为wuli洁癖小🐷搭建一方小天地，在陌生的环境也能给予她熟悉的安全感，🐷🐷没你不行呀，一切的great show功不可没！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result4">
+        <div class="result-text">🪞化妆镜
+红颜未敢老，仍像牡丹吐，光影交错间形成了和sandy的私密空间。不管是刚起床的素面朝天，临睡前的铅华尽洗，或者演出前的庄重审视…一切都与你有关。但我想大多数时候应该是小🐷对着你萌之又萌，反复欣赏自己的盛世美颜，摆出各种搞怪耍帅的表情，嘴巴里还要嘀咕着“怎么这么可爱这么美呀”，并臭屁地拍下了一张又一张照片🤳…</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result5">
+        <div class="result-text">🍼保温杯
+sandy护嗓团中，当之无愧的最平淡最长情最稳定的支持者，或许不那么起眼，但人怎么能没水呢？半天不见sandy已经想你想得不行了！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result6">
+        <div class="result-text">🩹暖宝宝
+呃呃…暖宝宝你来啦...虽然总是无私奉献毫无保留舍己为莲，她冻时保她暖，为巡演立大功…但偶尔也会被光速狠心地抛弃..甚至还要踩两脚踢下台(╥﹏╥)…但她会把你赠送给歌迷诶，温暖更多人，更多爱她的人。算惹就这样大爱无疆下去吧…无条件守护全世界坠好的林忆莲呃…</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result7">
+        <div class="result-text">📷相机
+多年来能够陪伴她到世界各地旅行，记录美食，记录风景，记录朋友，记录下每一个开心或难过的时刻…多么幸福呀！“多想不管到多远的地方都能带着你”说的就是你吧！结果还真实现了…好好享你的福吧我不会羡慕的😭</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result8">
+        <div class="result-text">🌈纸飞机
+最纯真，最可爱，最自由…永远搭载着她童年的梦与记忆，拥有最最宝贵的童真，去拥抱内心的小孩…如果可以的话，可以请她再教大家折一次纸飞机吗？</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result9">
+        <div class="result-text">🆔社媒账号
+大概是最惨的…总被遗忘以至来无影去无踪从来不等红绿灯…都怪她吧！不管卖惨装可怜还是什么…请一定尽力拜托（哄骗）这个女人多多宠幸你啊！不能见面的日子里，全莲合国的希望啊！🙏</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result10">
+        <div class="result-text">🖊️笔
+回响的旅程一路辛苦啦，记录下这么多她的心绪，写下这么多对大家的祝福，如此伟大好多谢！🫡不过还是要说..贪心地希望能跟着回响的脚步…笔耕不辍…请和林忆莲共勉之！✊</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result11">
+        <div class="result-text">🐕狗狗
+哎呀…好羡慕🥹…不知道是dizzy还是oliie？不过如果平行世界的话，大概是独一无二的其他狗狗吧…但流浪狗应该没差嗯…但那又咋了，被她领养直接变身人上狗！总之谢谢你呀，治愈她的孤单，消解她的烦闷…谢谢你呀，一直陪伴着她。</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result12">
+        <div class="result-text">🎧耳返
+讨厌的家伙，总出状况就算了还总因为你她听不到大家的讲话（好吧其实摘下她也听不清🧏‍♀️…但实在不好怪她只好怪你了对不起…）其实对于歌手来说真的是很重要的角色但很可惜你遇到的是林忆莲…祝好！㊗️</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result13">
+        <div class="result-text">👓老花镜
+是否真实存在于这个地球…有待考证…某女总说老花老花，究竟是真实还是借口又或者逗（调）逗（戏）小女孩的手段？未解之谜…看来只有她自己知了！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result14">
+        <div class="result-text">🥐肉桂卷
+即使是被林忆莲吃掉的话，也很幸福吧！如果是她亲手所作再吃掉，呜呜呜…让我也来做肉桂卷好不好(╥﹏╥)不知道她做出的你味道怎么样？应该很不错喔？毕竟她那么爱烘焙且烘龄高达40年+，比歌唱生涯还恐怖！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result15">
+        <div class="result-text">👠高跟鞋
+她总说不喜欢，但为了演出时能高一点瘦一点靓一点，又离不开你，恨海情天榜首..但我们是真的不喜欢你（大声抱怨），拜托请把躲在后台的球鞋请出来好吗？！不要高瘦靓，只要矮fat萌！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <div class="page" id="result16">
+        <div class="result-text">👩‍🎓中学同学
+恭喜抽出隐藏款唯一人类！至于是哪款女同学…哎算了自行脑补吧！</div>
+        <div class="back-btn" onclick="goPage(2)">重新选择</div>
+    </div>
+
+    <script>
+        // 页面切换
+        function goPage(num) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById(`page${num}`).style.display = 'flex';
+        }
+
+        // 显示对应结果
+        function showResult(index) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById(`result${index}`).style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
